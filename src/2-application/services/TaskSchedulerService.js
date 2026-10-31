@@ -107,6 +107,8 @@ export class TaskSchedulerService {
     /**
      * 提交采集单章任务
      * @param {object} setting 
+     * @param {string} setting.url 
+     * @param {string} [setting.bookName] 
      * @returns 
      */
     submitCollectSingleChapterTask(setting) {
@@ -337,7 +339,7 @@ export class TaskSchedulerService {
      * 提交封面本地化缓存任务
      * 将网络的封面抓取到本地
      */
-     submitStorageCoverCacheTask(setting = {}) {
+    submitStorageCoverCacheTask(setting = {}) {
         try {
             const taskId = crypto.randomUUID();
             const task = new Task({

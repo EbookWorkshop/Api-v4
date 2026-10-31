@@ -462,10 +462,10 @@ export class WebBookController {
      *       content:
      *         application/json:
      *           schema:
-     *             $ref: '#/components/schemas/CreateWebBookRequest'
+     *             $ref: '#/components/schemas/CreateWebBookCrawlerRequest'
      *           examples:
      *             default:
-     *               $ref: '#/components/examples/CreateWebBookRequestExample'
+     *               $ref: '#/components/examples/CreateWebBookCrawlerRequestExample'
      *     responses:
      *       200:
      *         description: 创建成功
@@ -491,9 +491,10 @@ export class WebBookController {
      *         description: 服务器内部错误
      */
     async collectSingleChapter(ctx) {
-        const setting = ctx.request.body;
-        // if (url && !setting.sourcePage) setting.sourcePage = url;
-        ctx.body = await this.#taskSchedulerService.submitCollectSingleChapterTask(setting);
+        const { url, bookName } = ctx.request.body;
+        if (!url) throw new Error("采集地址不能为空！");
+
+        ctx.body = await this.#taskSchedulerService.submitCollectSingleChapterTask({ url, bookName });
     }
 
     /**
@@ -661,7 +662,7 @@ export class WebBookController {
      *         description: 服务器内部错误
      */
     async setAutoSync(ctx) {
-        const { bookid: bookId, autoSyncEnabled } = ctx.request.body;   //TODO: 接入DTO层，改用bookId规范
+        const { bookId, autoSyncEnabled } = ctx.request.body;
         const result = await this.#webBookCommandService.setAutoSync(bookId, autoSyncEnabled);
         ctx.body = result;
     }

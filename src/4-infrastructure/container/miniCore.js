@@ -3,7 +3,7 @@ import { entityDefinitions } from "../../3-domain/entities/index.js";
 import * as DBHelper from "../database/index.js";
 import { createRepositories } from "../repositories/index.js";
 // src/system.js
-import { logger } from '../../5-shared/logging/index.js';
+import { logger, ShowLogo } from '../../5-shared/logging/index.js';
 import { ConsoleLogger } from '../../4-infrastructure/logging/ConsoleLogger.js'; // 未来可换：import { FileLogger } from './4-infrastructure/logging/FileLogger.js';
 
 
@@ -26,7 +26,7 @@ export async function createMiniCore(config) {
 
     return {
         version: config?.version,
-        logger,
+        logger,ShowLogo,
         sequelize,
         repositories,
         transactionManager,

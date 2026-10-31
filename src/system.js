@@ -23,7 +23,8 @@ const config = await loadConfig();
 // 2. 初始化数据库与领域层（Infrastructure + Domain）
 // ============================================================
 const miniCore = await createMiniCore(config);
-const { sequelize } = miniCore;
+const { sequelize, ShowLogo } = miniCore;
+ShowLogo();
 
 // ============================================================
 // 3. 组装核心依赖链（依赖倒置：外层注入内层）

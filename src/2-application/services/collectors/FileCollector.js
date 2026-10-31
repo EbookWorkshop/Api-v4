@@ -22,7 +22,9 @@ export class FileCollector extends ICollector {
     /**
      * 
      * @param {*} setting 
-     * @param {*} payload 
+     * @param {object} payload 
+     * @param {string} payload.url 
+     * @param {string} [payload.bookName] 
      * @returns 
      */
     async fetch(setting, payload) {
@@ -52,7 +54,8 @@ export class FileCollector extends ICollector {
         //写入到硬盘
         let fileName = `未定义文件名_${randomBytes(3).toString("hex")}.txt`;
         let cn = result.get(RuleName.ChapterTitle);
-        if (cn && cn[0]?.text) fileName = `${cn[0]?.text}.txt`;
+        if (payload.bookName) fileName = `${payload.bookName}.txt`;
+        else if (cn && cn[0]?.text) fileName = `${cn[0]?.text}.txt`;
         const filePath = await this.#fileWriter.saveFile([this.#config.archive.path, fileName], pageCtx);
 
         return this.#resultHandle({ ...payload, filePath, fileName }, true, `文件已存储到${filePath}`);
