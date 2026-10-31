@@ -52,7 +52,7 @@ export class SwaggerController {
       'x-tagGroups': [
         {
           name: '新系统架构',
-          tags: ['Book', 'WebBook', "Volume", "Chapter", "Bookmark", "Review", "BotRule", 'Tag', 'Font', "Assets", "Export", "Import", "Email", "Service", "Storage"],
+          tags: ['Book', 'WebBook', "Volume", "Chapter", "Bookmark", "Review", "BotRule", 'Tag', 'Font', "Assets", "Export", "Import", "Email", "Service", "Storage", "AutoTask"],
         },
         {
           name: '原风格排版',

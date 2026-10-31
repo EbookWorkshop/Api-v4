@@ -32,7 +32,7 @@ export async function initWorker(serverResources, onclose = () => { }) {
 }
 
 /**
- * 
+ * 子线程用于命令模式执行命令
  * @param {{cmd:string}} cmd 
  * @param {*} config 
  * @param {*} resources 

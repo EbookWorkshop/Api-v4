@@ -26,5 +26,6 @@ export function createWebBookRoutes(bookController) {
     router.patch('/updatechapter', (ctx) => bookController.updateWebBookChapters(ctx));
 
     router.delete('/', (ctx) => bookController.deleteBook(ctx));
+    router.delete('/sources', (ctx) => bookController.deleteWebBookSources(ctx));
     return router;
 }

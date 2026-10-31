@@ -301,6 +301,54 @@ export class WebBookController {
         ctx.body = await this.#webBookCommandService.editSource(id, { domain, sourceType, url });
     }
 
+    /**
+     * @swagger
+     * /library/webbook/sources:
+     *   delete:
+     *     summary: 删除网页图书源
+     *     description: 删除指定源，并将已有引用书籍置为默认（统一包装格式）
+     *     tags:
+     *       - Library - WebBook —— 网文图书馆
+     *       - WebBook
+     *     parameters:
+     *       - in: query
+     *         name: id
+     *         schema:
+     *           type: integer
+     *           minimum: 1
+     *         required: true
+     *         description: 待删除的源 ID，必须为数字
+     *         example: 1
+     *     responses:
+     *       200:
+     *         description: 删除结果，true 表示删除成功
+     *         content:
+     *           application/json:
+     *             schema:
+     *               $ref: '#/components/schemas/ApiSuccessResponse'
+     *             example:
+     *               code: 20000
+     *               msg: "success"
+     *               timestamp: "2026-08-30T20:00:00.000Z"
+     *               data: true
+     *       600:
+     *         description: 参数错误（如 id 非数字）
+     *         content:
+     *           application/json:
+     *             schema:
+     *               $ref: '#/components/schemas/ApiErrorResponse'
+     *             example:
+     *               code: 60000
+     *               msg: "待删除的任务ID必须为数字！"
+     *               timestamp: "2026-08-30T20:00:00.000Z"
+     *       500:
+     *         description: 服务器内部错误
+     */
+    async deleteWebBookSources(ctx) {
+        if (isNaN(ctx.query.id)) throw new UserInputError("待删除源ID需为正整数。")
+        const id = Number(ctx.query.id);
+        ctx.body = await this.#webBookCommandService.deleteSource(id);
+    }
 
 
     /**

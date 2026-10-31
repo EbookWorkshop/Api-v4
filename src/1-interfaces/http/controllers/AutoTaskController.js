@@ -1,6 +1,5 @@
 import { UserInputError, AppError } from "../../../5-shared/errors/index.js";
-import { TASK_TYPES } from "../../../2-application/constants/Task.js";
-
+import { AUTO_TASK_TYPES } from '../../../2-application/constants/Task.js';
 
 export class AutoTaskController {
     #autoTaskScheduler;
@@ -13,7 +12,7 @@ export class AutoTaskController {
      * @swagger
      * /autotask/list:
      *   get:
-     *     summary: 获取自动任务列表
+     *     summary: 获取自动任务列表【与】任务类型
      *     description: 获取自动任务列表。（尚未完成放回结构的设置）
      *     tags:
      *       - Services - 基础 —— 系统服务：基础
@@ -24,10 +23,11 @@ export class AutoTaskController {
      */
     async listJobs(ctx) {
         const list = await this.#autoTaskScheduler.listJobs();
-        const type = Object.keys(TASK_TYPES).filter(t => !list.some(j => j.type === t));
-        ctx.body = {
-            list, type
-        }
+        // 未配置的类型 → 供前端下拉选择，按 group 分组
+        const type = Object.entries(AUTO_TASK_TYPES)
+            // .filter(([value]) => !list.some(j => j.type === value))
+            .map(([value, { label, desc, group }]) => ({ value, label, desc, group }));
+        ctx.body = { list, type };
     }
     /**
      * @swagger

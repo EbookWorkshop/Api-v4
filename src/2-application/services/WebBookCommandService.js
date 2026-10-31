@@ -119,6 +119,15 @@ export class WebBookCommandService {
     }
 
     /**
+     * 删除指定源
+     * @param {number} id 
+     */
+    async deleteSource(id) {
+        await this.#webBookRepository.cleanDefaultIndex(id);
+        await this.#webBookSourceURLRepository.delete(id);
+    }
+
+    /**
      * 修改指定域为新地址
      * @param {*} webBookId 
      * @param {*} sourceURL 

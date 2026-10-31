@@ -64,4 +64,8 @@ export class WebBookSourceURLRepository {
             where: { id: { [Op.eq]: id } }
         });
     }
+
+    async delete(id) {
+        return this.#WebBookSourceURLModel.destroy({ where: { id: { [Op.eq]: id } } });
+    }
 }

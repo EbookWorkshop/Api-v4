@@ -2,8 +2,8 @@
 import { logger } from '../../5-shared/logging/index.js';
 import { UserInputError } from '../../5-shared/errors/index.js';
 import { SYSTEM_AUTO_TASK } from '../constants/SystemConfigGroup.js';
-import { TASK_TYPES } from "../constants/Task.js";
-
+// import { TASK_TYPES } from "../constants/Task.js";
+import { AUTO_TASK_TYPES } from '../constants/Task.js';
 /**
  * 自动任务分派
  */
@@ -11,17 +11,23 @@ export class AutoTaskSchedulerService {
     #systemConfigService;
     #cache;
     #cron;
-    #taskScheduler;
-    #webBookSync;
+    // #taskScheduler;
+    // #webBookSync;
     #jobs = [];//已启动的任务
     #started = false;
+
+    /** @type {import('../constants/Task.js').AutoTaskDeps} */
+    #deps;
 
     constructor({ systemConfigService, cache, cron, taskScheduler, webBookSync }) {
         this.#systemConfigService = systemConfigService;
         this.#cache = cache;
         this.#cron = cron;
-        this.#taskScheduler = taskScheduler;
-        this.#webBookSync = webBookSync;
+        // this.#taskScheduler = taskScheduler;
+        // this.#webBookSync = webBookSync;
+
+        // 供 dispatch 查表时注入（冻结防篡改）
+        this.#deps = Object.freeze({ taskScheduler, webBookSync });
     }
 
     async start() {
@@ -54,34 +60,18 @@ export class AutoTaskSchedulerService {
     }
 
     /**
-     * 时间到——定时任务派发
-     * @param {*} job 
-     * @returns 
+     * 时间到——定时任务派发（查表，不再 switch）
+     * @param {Object} job
+     * @param {string} job.type
+     * @param {Object} [job.param]
      */
     async #dispatch(job) {
-        switch (job.type) {
-            case TASK_TYPES.SYSTEM_VERSION:
-                return this.#taskScheduler.submitUpdateVersion();
-            case TASK_TYPES.UPDATE_BOOK_WORD:
-                return this.#taskScheduler.submitUpdateBookWord();
-
-            case TASK_TYPES.WEB_BOOK_AUTO_SYNC_CHAPTER:
-                return this.#webBookSync.SyncOneChapter();
-
-            case TASK_TYPES.WEB_BOOK_AUTO_SYNC_INDEX:
-                return this.#webBookSync.SyncIndex(job.param);
-
-            case TASK_TYPES.WEB_BOOK_LIST_CACHE:
-                return this.#taskScheduler.submitFetchListTask(null, { highPriority: "lazy" });
-
-            case TASK_TYPES.STORAGE_COVER_COLLECT:
-                return this.#taskScheduler.submitStorageCoverTask({ highPriority: "lazy" });
-            case TASK_TYPES.STORAGE_COVER_CACHE:
-                return this.#taskScheduler.submitStorageCoverCacheTask({ highPriority: "lazy" });
-
-            default:
-                logger.warn(`[AutoTask] 未知任务类型: ${job.type}。需要在这里改代码：${import.meta.filename}`);
+        const def = AUTO_TASK_TYPES[job.type];
+        if (!def) {
+            logger.warn(`[AutoTask] 未知任务类型: ${job.type}。需要在这里改代码：${import.meta.filename}`);
+            return;
         }
+        return def.dispatch(this.#deps, job);
     }
 
     stop() {
@@ -136,6 +126,9 @@ export class AutoTaskSchedulerService {
      */
     async saveJob(job) {
         try {
+            if (!AUTO_TASK_TYPES[job.type]) {
+                throw new UserInputError(`不支持的任务类型: ${job.type}`);
+            }
             const { type, name, id, ...value } = job;
             const valid = this.#cron.validateDetailed(value.cron);
             // logger.debug(valid);

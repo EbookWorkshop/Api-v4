@@ -113,6 +113,7 @@ export class WebBookRepository {
             transaction
         })
     }
+
     /**
      * 更新书籍信息
      * @param {*} id 
@@ -127,5 +128,15 @@ export class WebBookRepository {
             where: { id: id },
             transaction
         })
+    }
+
+    /**
+     * 重置书籍源ID
+     * @param {number} id 
+     * @param {number} newId 
+     * @returns 
+     */
+    async cleanDefaultIndex(id, newId = 0) {
+        return this.#WebBookModel.update({ defaultIndex: newId }, { where: { defaultIndex: { [Op.eq]: id } } });
     }
 }
