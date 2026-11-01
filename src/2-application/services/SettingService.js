@@ -52,6 +52,7 @@ export class SettingService {
                 if (!groupCache.has(group)) {
                     /** @type {Array<{ Name: string, Value: string }>} */
                     const rows = (await this.#systemConfigService.getConfigGroup(group)) ?? [];
+                    /** @type {Record<string, string>} */
                     const dict = {};
                     for (const r of rows) {
                         if (r && r.Name) dict[r.Name] = r.Value;

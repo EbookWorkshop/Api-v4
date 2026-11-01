@@ -11,7 +11,7 @@
  */
 import {
   EMAIL_SETTING_GROUP, KINDLE_INBOX, SYSTEM_DEFAULT_FONT, READING_HABIT,
-  SYSTEM_AUTO_TASK, UI_SETTING, DEBUG_SETTING,
+  UI_SETTING, DEBUG_SETTING,
 } from './SystemConfigGroup.js';
 
 /**
@@ -143,27 +143,6 @@ export const SETTING_SCHEMA = [
       I({ key: 'temp.tempPath', label: '临时缓存路径', type: 'text', readonly: true, valueFrom: 'runtime.tempPath' }),
       I({ key: 'temp.clean', label: '清理临时文件', type: 'action', action: 'cleanTemp', buttonText: '清理',
          status: 'warning' }),
-    ],
-  },
-
-  // ============ 7. 自动任务 ============
-  {
-    group: 'autowork', groupLabel: '自动任务', order: 70,
-    items: [
-      I({
-        key: 'autowork.enabled', label: '开启自动任务', type: 'switch',
-        atomicGroup: 'autowork',
-        backend: { group: SYSTEM_AUTO_TASK, name: 'enabled' },
-        defaultValue: false,
-      }),
-      I({
-        key: 'autowork.interval', label: '执行间隔', type: 'number',
-        description: '单位：秒；开启自动任务后生效。',
-        atomicGroup: 'autowork',
-        backend: { group: SYSTEM_AUTO_TASK, name: 'interval' },
-        defaultValue: 3600,
-        visibleWhen: { key: 'autowork.enabled', equals: true },
-      }),
     ],
   },
 
