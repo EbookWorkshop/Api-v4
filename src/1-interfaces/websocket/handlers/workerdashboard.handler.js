@@ -1,42 +1,50 @@
-
 const CUR_ROOM_NAME = "worker.dashboard";
-/** @type {NodeJS.Timeout|null} */
-let intervalHandler;
 
+/** @type {NodeJS.Timeout | null} */
+let intervalHandler = null;
+
+/** @type {import('socket.io').Server | null} */
 let myIO = null;
-// let myServices = null;
+
+/**
+ * @typedef {Object} WorkerPoolLike
+ * @property {() => any} getInfo
+ */
+
+/** @type {WorkerPoolLike | null} */
 let workerPool = null;
 
 /**
  * 注册 客户端 -> 服务器的事件
- * @param {*} socket 客户端
- * @param {*} services 
- * @param {*} eventManager 
+ * @param {import('socket.io').Socket} socket
+ * @param {any} services
+ * @param {any} eventManager
  */
 export function registerSocketEvents(socket, services, eventManager) {
-    socket.on('subscribe:worker.dashboard', () => { socket.join(CUR_ROOM_NAME); run(); });
-    socket.on('unsubscribe:worker.dashboard', () => { socket.leave(CUR_ROOM_NAME); stop(); });
+    socket.on('subscribe:worker.dashboard', () => {
+        socket.join(CUR_ROOM_NAME);
+        run();
+    });
+    socket.on('unsubscribe:worker.dashboard', () => {
+        socket.leave(CUR_ROOM_NAME);
+        stop();
+    });
 }
-// function subscribeWorkerDashboard() { socket.emit('subscribe:worker.dashboard'); }
-// function unsubscribeWorkerDashboard() { socket.emit('unsubscribe:worker.dashboard'); }
-
 
 /**
  * 注册 服务器 -> 客户端 的广播
- * @param {*} io 服务器端
- * @param {*} services 
- * @param {*} eventManager 
+ * @param {import('socket.io').Server} io
+ * @param {any} services
+ * @param {any} eventManager
  */
 export function registerGlobalBroadcasts(io, services, eventManager) {
     myIO = io;
-    // myServices = services;
     workerPool = services.workerPool;
 }
 
-
 function getDataInterval() {
-    //采集数据：
-    return myIO?.to(CUR_ROOM_NAME).emit(`WorkerPool.Status`, workerPool?.getInfo());
+    if (!myIO) return;
+    return myIO.to(CUR_ROOM_NAME).emit(`WorkerPool.Status`, workerPool?.getInfo());
 }
 
 function run() {
@@ -45,8 +53,10 @@ function run() {
 }
 
 function stop() {
-    if (myIO?.sockets.adapter.rooms.get(CUR_ROOM_NAME)?.size > 0) return;
-    intervalHandler?.close();
-    // clearInterval(intervalHandler);
-    intervalHandler = null;
+    if (!myIO) return;
+    if ((myIO.sockets.adapter.rooms.get(CUR_ROOM_NAME)?.size ?? 0) > 0) return;
+    if (intervalHandler) {
+        clearInterval(intervalHandler);
+        intervalHandler = null;
+    }
 }

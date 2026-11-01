@@ -93,7 +93,7 @@ export class ServiceServer {
             https.get({ hostname, timeout: 5000 }, (response) => {
                 let html = "";
                 let resTitle = "";
-                const resUrl = response.headers.location || response.client?._host;
+                const resUrl = response.headers.location || hostname;
                 response.on('data', (chunk) => {
                     html += chunk;
                 });

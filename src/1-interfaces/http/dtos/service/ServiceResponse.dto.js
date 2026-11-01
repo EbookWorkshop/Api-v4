@@ -230,3 +230,51 @@
  *           location: "www.test.com"
  *           title: ""
  */
+
+/**
+ * @swagger
+ * /health:
+ *   get:
+ *     summary: 健康检查
+ *     description: 返回服务器当前健康状态与时间戳，用于探活。
+ *     tags:
+ *       - Services - 基础 —— 系统服务：基础
+ *       - Service
+ *     responses:
+ *       200:
+ *         description: 服务器健康
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: "ok"
+ *                 timestamp:
+ *                   type: string
+ *                   format: date-time
+ *                   example: "2026-10-15T10:00:00.000Z"
+ *             example:
+ *               status: "ok"
+ *               timestamp: "2026-10-15T10:00:00.000Z"
+ */
+
+/**
+ * @swagger
+ * /services/message:
+ *   get:
+ *     summary: 系统消息占位接口
+ *     description: 当前为占位实现（TODO），返回一段文本字符串，后续将替换为正式的消息推送能力。
+ *     tags:
+ *       - Services - 基础 —— 系统服务：基础
+ *       - Service
+ *     responses:
+ *       200:
+ *         description: 返回占位字符串
+ *         content:
+ *           text/plain:
+ *             schema:
+ *               type: string
+ *               example: "TODO: /services/message"
+ */

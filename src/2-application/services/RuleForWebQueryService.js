@@ -1,5 +1,5 @@
 import { getHost } from "../../5-shared/utils/site.js";
-import { RULE_GROUP, RULE_GROUP_SETTING, RuleCommon } from "../../3-domain/constants/Rule.js"
+import { RULE_GROUP_SETTING, RuleCommon } from "../../3-domain/constants/Rule.js";
 import { WEBSITE_TIMEOUT, WEBSITE_SCRAPING, WEBSITE_USERAGENT } from "../constants/SystemConfigGroup.js";
 import { RuleForWebRepository } from '../../4-infrastructure/repositories/RuleForWebRepository.js';
 import { AppError } from "../../5-shared/errors/index.js"
@@ -82,7 +82,7 @@ export class RuleForWebQueryService {
     /**
      * 按组获取规则
      * @param {string} urlOrHost 
-     * @param {RULE_GROUP|symbol} group 规则组，按页类型划分的规则组
+     * @param {symbol} group 规则组，按页类型划分的规则组（RULE_GROUP.* 的值）
      * @returns 公共规则+按页划分的规则
      */
     async getRulesWithGroup(urlOrHost, group) {

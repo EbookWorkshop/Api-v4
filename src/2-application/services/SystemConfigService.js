@@ -20,7 +20,7 @@ export class SystemConfigService {
      * 获取配置组
      * @param {string} group - 分组常量
      * @param {object} options - 可选事务
-     * @returns {Promise<string|null>}
+     * @returns {Promise<Array<{ id: number, Name: string, Value: string }>>}
      */
     async getConfigGroup(group, options = {}) {
         return await this.#systemConfigRepository.findValueGroup(group, options);

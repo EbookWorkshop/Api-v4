@@ -19,6 +19,7 @@ import { ServiceController } from "./ServiceController.js"
 import { BookmarkController } from "./BookmarkController.js";
 import { AutoTaskController } from "./AutoTaskController.js";
 import { StorageController } from "./StorageController.js";
+import { SettingController } from './SettingController.js';
 //文档
 import { AsyncApiController } from "./AsyncApiController.js"
 import { SwaggerController } from "./SwaggerController.js";
@@ -57,6 +58,7 @@ export function createControllers(services, config) {
         service: new ServiceController(services.serviceQuery, services.task, services.batchProgressTracker, services.pdf),
         storage: new StorageController(services.storage),
         autoTask: new AutoTaskController(services.autoTaskScheduler),
+        setting: new SettingController(services.setting),
         asyncApi: new AsyncApiController(config),
         swagger: new SwaggerController(config),
     };

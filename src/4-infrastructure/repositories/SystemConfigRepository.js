@@ -24,19 +24,19 @@ export class SystemConfigRepository {
     }
 
     /**
-     * 查找配置值
+     * 查找配置组的所有配置项
      * @param {string} group - 功能分组
      * @param {{ transaction?: import('sequelize').Transaction }} [options]
-     * @returns {Promise<string|null>}
+     * @returns {Promise<Array<{ id: number, Name: string, Value: string }>>}
      */
     async findValueGroup(group, options = {}) {
-        const record = await this.#SystemConfigModel.findAll({
+        const records = await this.#SystemConfigModel.findAll({
             where: { Group: group },
             attributes: ["Name", 'Value', 'id'],
             raw: true,
             transaction: options.transaction,
         });
-        return record;
+        return records ?? [];
     }
 
     /**

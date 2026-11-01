@@ -3,7 +3,7 @@ import { BookCommandService } from "../../../2-application/services/BookCommandS
 import { BookDetailQueryService } from "../../../2-application/services/BookDetailQueryService.js";
 
 import { BookIdRequest } from "../dtos/components/BookIdRequest.dto.js"
-import { BookListRequest } from '../dtos/book/BookListRequest.dto.js';
+import { TagFilterRequest } from "../dtos/tag/TagIdRequest.dto.js" 
 import { EmptyBookRequest } from "../dtos/book/EmptyBookRequest.dto.js"
 import { CreateBookRequest } from "../dtos/book/CreateBookRequest.dto.js";
 import { UpdateBookMetadataRequest } from "../dtos/book/BookUpdateMetadataRequest.dto.js";
@@ -37,7 +37,7 @@ export class BookController {
      *       - Library —— 图书馆
      *       - Book
      *     parameters:
-     *       - $ref: '#/components/parameters/TagIdQuery'
+     *       - $ref: '#/components/parameters/IncludeTagIdQuery'
      *       - $ref: '#/components/parameters/NotTagQuery'
      *     responses:
      *       200:
@@ -71,7 +71,7 @@ export class BookController {
      *               code: 50000
      */
     async listBooks(ctx) {
-        const queryParams = BookListRequest.fromQuery(ctx.query);
+        const queryParams = TagFilterRequest.fromQuery(ctx.query);           // ← 改：BookListRequest → TagFilterRequest
         ctx.body = await this.#bookQueryService.listBooks(queryParams);
     }
 

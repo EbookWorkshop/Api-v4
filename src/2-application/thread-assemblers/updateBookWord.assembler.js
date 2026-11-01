@@ -1,5 +1,4 @@
 
-import { TASK_TYPES } from "../../2-application/constants/Task.js";
 import { UpdateBookWordExecutor } from "../services/executor/UpdateBookWordExecutor.js";
 import { BookAnalysisService } from "../services/BookAnalysisService.js"
 import { SystemConfigService } from "../services/SystemConfigService.js";
@@ -8,7 +7,7 @@ import { SystemConfigService } from "../services/SystemConfigService.js";
 /**
  * 创建执行器
  * @param {Object} config 
- * @param {TASK_TYPES} taskType 
+ * @param {string} taskType 任务类型（TASK_TYPES.* 的值）
  * @param {Object} resources 
  * @returns {import("../ports/ITaskExecutor.js").ITaskExecutor}
  */

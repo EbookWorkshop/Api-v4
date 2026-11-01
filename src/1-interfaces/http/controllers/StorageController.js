@@ -177,12 +177,9 @@ export class StorageController {
      *   get:
      *     summary: 获取存储库各来源网站的封面统计
      *     description: |
-     *       按 Host 分组汇总 Storage 记录，返回：
-     *       - `Total`：该 Host 下记录总数
-     *       - `Cached`：`CoverImage` 以 `Cache%` 开头（已本地化缓存）的记录数
-     *       - `Missing`：`CoverImage` 为 NULL 或空串（待抓封面）的记录数
-     *       - `CacheRate`：缓存率（Cached / Total，百分比，保留两位小数）
-     *       （统一包装格式）
+     *       按 Host 分组汇总 Storage 记录，并返回采集步进信息（统一包装格式）。
+     *       - `step`：StorageStep 采集进度记录
+     *       - `hostStats`：各来源网站的封面统计，含 `Total`、`Cached`、`Missing`、`Online`、`CacheRate`
      *     tags:
      *       - Library —— 图书馆
      *       - Storage
@@ -197,24 +194,49 @@ export class StorageController {
      *                 - type: object
      *                   properties:
      *                     data:
-     *                       type: array
-     *                       items:
-     *                         $ref: '#/components/schemas/StorageHostStat'
+     *                       type: object
+     *                       properties:
+     *                         step:
+     *                           type: array
+     *                           description: StorageStep 采集进度记录
+     *                           items:
+     *                             type: object
+     *                             properties:
+     *                               id:
+     *                                 type: integer
+     *                                 example: 1
+     *                               Host:
+     *                                 type: string
+     *                                 example: "www.example.com"
+     *                               LastPage:
+     *                                 type: string
+     *                                 example: "https://www.example.com/list?page=3"
+     *                         hostStats:
+     *                           type: array
+     *                           items:
+     *                             $ref: '#/components/schemas/StorageHostStat'
      *             example:
      *               code: 20000
      *               msg: "success"
      *               timestamp: "2026-10-13T10:00:00.000Z"
      *               data:
-     *                 - Host: "www.example.com"
-     *                   Total: 120
-     *                   Cached: 95
-     *                   Missing: 12
-     *                   CacheRate: 79.17
-     *                 - Host: "www.test.org"
-     *                   Total: 40
-     *                   Cached: 18
-     *                   Missing: 6
-     *                   CacheRate: 45.00
+     *                 step:
+     *                   - id: 1
+     *                     Host: "www.example.com"
+     *                     LastPage: "https://www.example.com/list?page=3"
+     *                 hostStats:
+     *                   - Host: "www.example.com"
+     *                     Total: 120
+     *                     Cached: 95
+     *                     Missing: 12
+     *                     Online: 13
+     *                     CacheRate: 79.17
+     *                   - Host: "www.test.org"
+     *                     Total: 40
+     *                     Cached: 18
+     *                     Missing: 6
+     *                     Online: 16
+     *                     CacheRate: 45.00
      *       500:
      *         description: 服务器内部错误
      */

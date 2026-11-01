@@ -212,9 +212,9 @@ export class PdfGenerator extends IGenerator {
     /**
      * 
      * @param {object} chap 
-     * @param {object} chap.title 
-     * @param {object} chap.content 
-     * @param {object} [chap.rows] 
+     * @param {string} chap.title 
+     * @param {string} chap.content 
+     * @param {string[]} [chap.rows] 
      * @param {*} setting 
      * @returns 
      */
