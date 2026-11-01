@@ -102,14 +102,14 @@ export function createServices(repositories, databaseTransaction, memoryCache, w
     const webBookSync = new WebBookSyncService(task, repositories.webBookChapterRepository, repositories.webBookRepository);
     const settingService = new SettingService(systemConfigService, config, {
         compressDB: async () => {
-            // 复用现有 TaskSchedulerService 提交压缩任务
+            // 提交压缩任务
             return task.submitCompressDdatabase();
         },
         cleanTemp: async () => {
-            // TODO: 实现临时文件清理（后续单独 PR）
-            return { cleaned: 0, message: '临时文件清理待实现' };
+            // TODO: 实现临时文件清理
+            return { cleaned: 0, message: '临时文件清理-待实现' };
         },
-        openInventory: async () => ({ opened: true }), // 前端本地处理，后端透传
+        // openInventory: async () => ({ opened: true }), // 前端本地处理，后端透传
     });
     return {
         bookQuery: new BookQueryService(ebookRepository),
